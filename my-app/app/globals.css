@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --font-sans: var(--font-inter), Arial, sans-serif;
+}
+
+/* Coordinates shared by the centered intro and the docked logo. */
+.site-header {
+  --brand-top: 2.15rem;
+  --nav-logo-width: 5.2rem;
+  --nav-inset: clamp(1.25rem, 4vw, 4rem);
+  --intro-logo-width: min(84vw, 33rem);
+  --intro-center: calc(50svh - 2rem);
+  --dock-delay: 3.1s;
+}
+
+@media (width >= 40rem) {
+  .site-header {
+    --brand-top: 50%;
+    --nav-logo-width: 6.5rem;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .site-header:not([data-intro]),
+  .site-header:not([data-intro]) ~ main {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro="playing"] .nav-links,
+  [data-intro="playing"] .nav-pledge {
+    animation: show-nav 0.6s ease var(--dock-delay) backwards;
+  }
+
+  [data-intro="playing"]::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: white;
+    animation: dismiss 0.85s ease var(--dock-delay) forwards;
+  }
+
+  [data-intro="playing"] .brand-link {
+    animation:
+      reveal 1.15s ease-out 0.45s backwards,
+      dock-logo 0.95s cubic-bezier(0.65, 0, 0.2, 1) var(--dock-delay) backwards;
+  }
+
+  [data-intro="playing"] .intro-tagline {
+    display: block;
+    /* Half the rendered logo height, derived from its SVG proportions. */
+    top: calc(var(--intro-center) + var(--intro-logo-width) * 254 / 1306 + 1.75rem);
+    animation:
+      reveal 0.85s ease-out 1.4s backwards,
+      dismiss 0.4s ease var(--dock-delay) forwards;
+  }
+}
+
+@keyframes dock-logo {
+  from {
+    top: var(--intro-center);
+    left: 50%;
+    width: var(--intro-logo-width);
+    transform: translate(-50%, -50%);
+  }
+  to {
+    top: var(--brand-top, 50%);
+    left: var(--nav-inset);
+    width: var(--nav-logo-width);
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes show-nav {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}
+
+@keyframes reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dismiss {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
 }

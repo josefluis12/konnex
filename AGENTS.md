@@ -17,10 +17,12 @@
 
 ## Code quality and UI
 
+- Use Inter as the primary typeface. The root layout loads the local variable font.
+- Show supplied and uploaded photos in their original colors. Do not add grayscale or other color filters unless requested.
 - Make the smallest complete change that solves the request. Keep formatting and naming consistent with nearby code.
 - Handle empty, loading, and error states where the user-facing flow needs them. Validate untrusted input at system boundaries and provide useful, non-sensitive error messages.
 - Build accessible interfaces: use semantic HTML, label form controls, support keyboard interaction, preserve visible focus, and provide text alternatives for meaningful images.
-- Use the project's existing Tailwind CSS setup and design patterns before adding styling libraries. Keep responsive behavior and color contrast in mind.
+- Style pages and components with Tailwind utility classes in JSX. Keep shared theme tokens and custom animation keyframes in the global stylesheet. Keep responsive behavior and color contrast in mind.
 - Do not add dependencies, configuration, or generated files unless the task needs them.
 
 ## Verification
